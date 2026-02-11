@@ -6,216 +6,443 @@
     <meta name="theme-color" content="#d65d7a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Quesada CRM">
-    <title>Quesada Personal System</title>
+    <meta name="description" content="Professional CRM for Client Management">
+
+    <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIlF1ZXNhZGEgQ1JNIiwKICAic2hvcnRfbmFtZSI6ICJRdWVzYWRhIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmOGY5ZmEiLAogICJ0aGVtZV9jb2xvciI6ICIjZDY1ZDdhIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaHR0cHM6Ly9jZG4taWNvbnMtcG5nLmZsaXRpY29uLmNvbS81MTIvNDMxNC80MzE0ODAzLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICAgfQogIF0KfQ==">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Quesada CRM Pro</title>
     
     <style>
         :root {
-            --bg-color: #f8f9fa;
-            --text-color: #2d3436;
-            --accent-color: #d65d7a;
-            --card-bg: #ffffff;
-            --border-radius: 20px;
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --primary: #d65d7a;
+            --primary-dark: #b03a56;
+            --bg-body: #f4f6f8;
+            --surface: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 16px;
+            --safe-area-bottom: env(safe-area-inset-bottom);
         }
 
-        body { font-family: var(--font-main); background-color: var(--bg-color); color: var(--text-color); margin: 0; padding-bottom: 90px; }
-        .app-header { background: white; padding: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #eee; }
-        .app-header h1 { margin: 0; font-size: 1.1rem; color: var(--accent-color); letter-spacing: 1px; text-transform: uppercase; }
-        .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
-        /* Stats Grid */
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 25px; }
-        .stat-card { background: white; padding: 15px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center; border-bottom: 4px solid var(--accent-color); }
-        .stat-card span { display: block; font-size: 1.8rem; font-weight: bold; color: var(--accent-color); }
-        .stat-card label { font-size: 0.7rem; color: #888; text-transform: uppercase; font-weight: 600; }
-        .stat-card.alert { border-bottom-color: #ff7675; }
-        .stat-card.alert span { color: #ff7675; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-body); 
+            color: var(--text-main); 
+            margin: 0; 
+            padding-bottom: calc(80px + var(--safe-area-bottom)); 
+            height: 100vh;
+            overflow-y: auto;
+        }
 
-        /* Nav */
-        .nav-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -5px 20px rgba(0,0,0,0.05); z-index: 999; }
-        .nav-item { border: none; background: none; flex: 1; padding: 5px; text-align: center; font-size: 0.75rem; color: #b2bec3; cursor: pointer; transition: 0.3s; }
-        .nav-item.active { color: var(--accent-color); }
-        .nav-icon { display: block; font-size: 1.4rem; margin-bottom: 4px; }
+        /* --- Header --- */
+        .app-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand { font-weight: 800; color: var(--primary); font-size: 1.2rem; letter-spacing: -0.5px; }
+        .brand i { margin-right: 8px; }
+        .date-badge { font-size: 0.75rem; background: #f1f5f9; padding: 4px 10px; border-radius: 20px; color: var(--text-muted); font-weight: 600; }
 
-        .section { display: none; animation: slideUp 0.4s ease; }
-        .section.active { display: block; }
-
-        .card { background: var(--card-bg); padding: 25px; border-radius: var(--border-radius); box-shadow: var(--shadow); margin-bottom: 20px; }
+        /* --- Layout --- */
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
         
-        input, textarea, select { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #f1f2f6; border-radius: 12px; box-sizing: border-box; font-size: 1rem; background: #fdfdfd; appearance: none; }
-        input:focus, select:focus { outline: none; border-color: var(--accent-color); background: #fff; }
+        .section { display: none; opacity: 0; transform: translateY(10px); transition: all 0.25s ease; }
+        .section.active { display: block; opacity: 1; transform: translateY(0); }
 
-        .btn { background-color: var(--accent-color); color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; transition: 0.3s; display: block; box-sizing: border-box; text-align: center; }
-        .btn-outline { background: transparent; border: 2px solid var(--accent-color); color: var(--accent-color); }
-        .btn-green { background-color: #25D366; }
-        .btn-blue { background-color: #0984e3; }
-        .btn-red { background-color: #ff7675; }
+        /* --- Cards --- */
+        .card { 
+            background: var(--surface); 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow-sm); 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            border: 1px solid var(--border);
+        }
+        .card h2 { font-size: 1.1rem; margin: 0 0 15px 0; color: var(--text-main); font-weight: 700; }
 
-        .client-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 18px; box-shadow: var(--shadow); border-left: 5px solid #dfe6e9; position: relative; }
-        .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 0.6rem; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; color: white; }
-        .status-new { background-color: #fab1a0; }
-        .status-followup { background-color: #fdcb6e; }
-        .status-paid { background-color: #55efc4; color: #00b894; }
-        .status-vip { background-color: #a29bfe; }
-        .reminder-due { background-color: #ff7675; margin-left: 4px; }
+        /* --- Stats --- */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .stat-box { 
+            background: var(--surface); 
+            padding: 20px; 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow-sm); 
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-box::after { content:''; position: absolute; bottom:0; left:0; width:100%; height:4px; background: var(--primary); }
+        .stat-num { display: block; font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1; margin-bottom: 5px; }
+        .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
 
-        .history-item { background: #f8f9fa; padding: 8px; border-radius: 8px; margin-bottom: 5px; font-size: 0.8rem; border-left: 2px solid #ddd; }
-        .history-date { font-size: 0.6rem; color: #999; display: block; }
+        /* --- Forms --- */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; margin-left: 4px; }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(214, 93, 122, 0.15); }
 
-        .action-row { display: flex; gap: 8px; margin-top: 10px; }
-        .action-row button, .action-row a { flex: 1; padding: 10px; font-size: 0.75rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        /* --- Buttons --- */
+        .btn {
+            display: inline-flex; justify-content: center; align-items: center;
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            font-weight: 600; font-size: 0.95rem; cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s; gap: 8px;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(214, 93, 122, 0.3); }
+        .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text-muted); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-danger { background: #fee2e2; color: #ef4444; }
+        .btn-success { background: #dcfce7; color: #16a34a; }
+        .btn-whatsapp { background: #25D366; color: white; }
 
-        #listHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 5px; }
-        #clientCountInfo { font-size: 0.8rem; color: #888; font-weight: bold; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* --- List View --- */
+        .filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+        .filter-chip { 
+            padding: 6px 14px; background: white; border: 1px solid var(--border); 
+            border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; cursor: pointer; 
+        }
+        .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .search-wrap { position: relative; margin-bottom: 15px; }
+        .search-wrap i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        .search-wrap input { padding-left: 40px; }
+
+        .client-card {
+            background: white; padding: 16px; margin-bottom: 12px;
+            border-radius: 16px; border: 1px solid var(--border);
+            display: flex; flex-direction: column; gap: 10px;
+            position: relative;
+        }
+        .client-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .client-info h3 { margin: 0; font-size: 1rem; color: var(--text-main); }
+        .client-info span { font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 2px; }
+        
+        .status-badge { font-size: 0.65rem; padding: 4px 8px; border-radius: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .st-new { background: #e0f2fe; color: #0284c7; }
+        .st-followup { background: #fef3c7; color: #d97706; }
+        .st-paid { background: #dcfce7; color: #16a34a; }
+        .st-vip { background: #f3e8ff; color: #9333ea; }
+        .st-due { background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; }
+
+        .action-bar { display: flex; gap: 8px; margin-top: 5px; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+        .action-bar button { flex: 1; padding: 8px; font-size: 0.8rem; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; }
+        .btn-icon { width: 40px; flex: none !important; display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: var(--text-muted); }
+
+        /* --- Empty State --- */
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 3rem; margin-bottom: 15px; opacity: 0.3; }
+
+        /* --- Bottom Nav --- */
+        .nav-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: white; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-around;
+            padding: 10px 0 calc(10px + var(--safe-area-bottom)) 0;
+            z-index: 999;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.03);
+        }
+        .nav-item {
+            border: none; background: none; flex: 1;
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            color: #94a3b8; cursor: pointer; transition: 0.3s;
+        }
+        .nav-item i { font-size: 1.3rem; margin-bottom: 2px; transition: 0.2s; }
+        .nav-item span { font-size: 0.7rem; font-weight: 600; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active i { transform: translateY(-2px); }
+
+        /* --- Toast Notification --- */
+        #toast-container { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); z-index: 2000; display: flex; flex-direction: column; gap: 10px; width: 90%; max-width: 400px; pointer-events: none; }
+        .toast {
+            background: #1e293b; color: white; padding: 12px 20px; border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); font-size: 0.9rem; font-weight: 500;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: auto;
+        }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* --- Stepper Mode --- */
+        #stepperUI { text-align: center; }
+        .stepper-card { background: #f8fafc; border: 2px dashed #cbd5e1; padding: 25px; border-radius: 20px; margin-bottom: 20px; }
+        .step-count { font-weight: 800; color: var(--primary); font-size: 0.9rem; letter-spacing: 1px; }
+
     </style>
 </head>
 <body>
 
     <header class="app-header">
-        <h1>Quesada CRM</h1>
-        <div id="dateDisplay" style="font-size: 0.7rem; font-weight: bold; background: #eee; padding: 4px 10px; border-radius: 20px;"></div>
+        <div class="brand"><i class="fa-solid fa-layer-group"></i>QUESADA</div>
+        <div id="dateDisplay" class="date-badge"></div>
     </header>
 
     <div class="container">
         
         <div id="tab-dash" class="section active">
             <div class="stats-grid">
-                <div class="stat-card"><span id="stat-total">0</span><label>Total Saved</label></div>
-                <div class="stat-card alert"><span id="stat-reminders">0</span><label>Due Today</label></div>
-                <div class="stat-card"><span id="stat-paid">0</span><label>Paid</label></div>
-                <div class="stat-card"><span id="stat-today">0</span><label>New Today</label></div>
+                <div class="stat-box">
+                    <span id="stat-total" class="stat-num">0</span>
+                    <span class="stat-label">Total Clients</span>
+                </div>
+                <div class="stat-box">
+                    <span id="stat-reminders" class="stat-num" style="color: #ef4444;">0</span>
+                    <span class="stat-label">Due Today</span>
+                </div>
             </div>
-            <button class="btn btn-outline" onclick="switchTab('tab-add', document.getElementById('nav-add'))">➕ Add New Client</button>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-cloud-arrow-up"></i> Data Management</h2>
+                <div class="btn-grid">
+                    <button class="btn btn-outline" onclick="exportData()"><i class="fa-solid fa-download"></i> Backup</button>
+                    <button class="btn btn-outline" onclick="document.getElementById('importInput').click()"><i class="fa-solid fa-upload"></i> Restore</button>
+                </div>
+                <input type="file" id="importInput" style="display:none" accept=".json" onchange="importData(event)">
+                <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 15px; text-align: center;">
+                    <i class="fa-solid fa-shield-halved"></i> Data is stored locally on this device.
+                </p>
+            </div>
+
+            <button class="btn btn-primary" onclick="switchTab('tab-add'); resetForm();">
+                <i class="fa-solid fa-user-plus"></i> Register New Client
+            </button>
         </div>
 
         <div id="tab-add" class="section">
             <div class="card">
-                <h2 id="formTitle" style="margin-top:0;">Client Details</h2>
+                <h2 id="formTitle"><i class="fa-solid fa-user-pen"></i> Client Profile</h2>
                 <form id="clientForm">
                     <input type="hidden" id="editIndex" value="-1">
-                    <input type="text" id="name" placeholder="Full Name" required>
-                    <input type="number" id="phone" placeholder="WhatsApp Number" required>
                     
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                        <div>
-                            <label style="font-size: 0.7rem; color: #888;">Registered</label>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" placeholder="e.g. Juan Dela Cruz" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>WhatsApp Number</label>
+                        <input type="tel" id="phone" placeholder="e.g. 09171234567" required>
+                    </div>
+                    
+                    <div class="btn-grid">
+                        <div class="form-group">
+                            <label>Reg. Date</label>
                             <input type="date" id="date" required>
                         </div>
-                        <div>
-                            <label style="font-size: 0.7rem; color: #888;">Next Contact</label>
+                        <div class="form-group">
+                            <label>Follow-Up</label>
                             <input type="date" id="followUp">
                         </div>
                     </div>
 
-                    <select id="status">
-                        <option value="new">🆕 New Inquiry</option>
-                        <option value="followup">⏳ Follow-up</option>
-                        <option value="paid">✅ Closed / Paid</option>
-                        <option value="vip">💎 VIP</option>
-                    </select>
-
-                    <input type="text" id="address" placeholder="Address">
-                    <textarea id="newNote" rows="2" placeholder="Add a new note here..."></textarea>
-                    
-                    <div id="historyList" style="display:none; margin-top:10px;">
-                        <label style="font-size: 0.7rem; color: #888;">Recent Logs:</label>
-                        <div id="historyItems" style="max-height: 150px; overflow-y: auto;"></div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="status">
+                            <option value="new">🆕 New Inquiry</option>
+                            <option value="followup">⏳ Follow-up</option>
+                            <option value="paid">✅ Closed / Paid</option>
+                            <option value="vip">💎 VIP Client</option>
+                        </select>
                     </div>
 
-                    <button type="submit" class="btn" id="submitBtn">Save Account</button>
-                    <button type="button" class="btn btn-red" id="cancelBtn" style="margin-top:10px; display:none;" onclick="resetForm()">Cancel Edit</button>
+                    <div class="form-group">
+                        <label>Address / Location</label>
+                        <input type="text" id="address" placeholder="Optional">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Notes & History</label>
+                        <textarea id="newNote" rows="3" placeholder="Add a new log entry..."></textarea>
+                    </div>
+                    
+                    <div id="historyList" style="display:none; background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #e2e8f0;">
+                        <label style="margin-bottom:10px; display:block;">Recent History:</label>
+                        <div id="historyItems" style="max-height: 150px; overflow-y: auto; font-size: 0.8rem; color: #475569;"></div>
+                    </div>
+
+                    <div class="btn-grid">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Save Client</button>
+                        <button type="button" class="btn btn-danger" id="cancelBtn" style="display:none;" onclick="resetForm()">Cancel</button>
+                    </div>
                 </form>
             </div>
         </div>
 
         <div id="tab-list" class="section">
-            <div id="listHeader">
-                <div id="clientCountInfo">Showing all clients</div>
-                <button class="btn btn-outline" onclick="exportCSV()" style="width: auto; padding: 5px 12px; font-size: 0.7rem;">📊 Export Excel</button>
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchBar" placeholder="Search name or number..." onkeyup="renderClients()">
             </div>
-            <input type="text" id="searchBar" placeholder="🔍 Search by name, phone or address..." onkeyup="renderClients()">
+
+            <div class="filter-bar">
+                <button class="filter-chip active" onclick="setFilter('all', this)">All</button>
+                <button class="filter-chip" onclick="setFilter('due', this)">Due Today</button>
+                <button class="filter-chip" onclick="setFilter('new', this)">New</button>
+                <button class="filter-chip" onclick="setFilter('paid', this)">Paid</button>
+                <button class="filter-chip" onclick="setFilter('vip', this)">VIP</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; align-items:center;">
+                <span id="clientCountInfo" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">0 Clients</span>
+                <button class="btn-outline" style="width:auto; padding: 6px 12px; font-size: 0.75rem; border-radius: 8px;" onclick="exportCSV()">
+                    <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+            </div>
+
             <div id="clientGrid"></div>
         </div>
 
         <div id="tab-broadcast" class="section">
             <div class="card">
-                <h2>📢 Message All</h2>
-                <textarea id="broadcastMsg" rows="4" placeholder="Type your WhatsApp message..."></textarea>
-                <div id="stepperUI" style="display:none; text-align:center;">
-                    <div style="background:#f1f2f6; padding:15px; border-radius:18px; margin-bottom:15px;">
-                        <span id="stepProgress" style="font-weight:bold; color:var(--accent-color); font-size: 0.8rem;">1/1</span>
-                        <h3 id="stepName" style="margin:5px 0;">Name</h3>
-                    </div>
-                    <button class="btn btn-green" onclick="sendCurrentStep()">➤ Send Message</button>
-                    <button class="btn btn-outline" onclick="skipStep()" style="margin-top:10px;">Skip</button>
-                    <button class="btn btn-red" onclick="cancelStepper()" style="margin-top:10px;">Exit</button>
+                <h2><i class="fa-brands fa-whatsapp"></i> Broadcast Tool</h2>
+                <div class="form-group">
+                    <label>Message Template</label>
+                    <textarea id="broadcastMsg" rows="5" placeholder="Hello {name}, just a reminder..."></textarea>
+                    <small style="color: var(--primary); font-size: 0.75rem;">Tip: Use <b>{name}</b> to auto-insert client name.</small>
                 </div>
+
+                <div id="stepperUI" style="display:none;">
+                    <div class="stepper-card">
+                        <div id="stepProgress" class="step-count">1 / 10</div>
+                        <h3 id="stepName" style="margin: 10px 0; font-size: 1.4rem;">Client Name</h3>
+                        <p style="font-size: 0.8rem; color: #64748b;">Ready to send...</p>
+                    </div>
+                    <button class="btn btn-whatsapp" onclick="sendCurrentStep()" style="margin-bottom:10px;">
+                        <i class="fa-regular fa-paper-plane"></i> Send via WhatsApp
+                    </button>
+                    <div class="btn-grid">
+                        <button class="btn btn-outline" onclick="skipStep()">Skip</button>
+                        <button class="btn btn-danger" onclick="cancelStepper()">End Session</button>
+                    </div>
+                </div>
+
                 <div id="broadcastControls">
-                    <button class="btn" onclick="startStepper()">🚀 Start Broadcast Mode</button>
+                    <button class="btn btn-primary" onclick="startStepper()">
+                        <i class="fa-solid fa-rocket"></i> Start Bulk Send
+                    </button>
                 </div>
             </div>
         </div>
 
     </div>
 
+    <div id="toast-container"></div>
+
     <nav class="nav-bar">
-        <button class="nav-item active" onclick="switchTab('tab-dash', this)"><span class="nav-icon">📊</span>Dash</button>
-        <button class="nav-item" id="nav-add" onclick="switchTab('tab-add', this)"><span class="nav-icon">👤</span>Add</button>
-        <button class="nav-item" onclick="switchTab('tab-list', this)"><span class="nav-icon">☰</span>List</button>
-        <button class="nav-item" id="nav-send" onclick="switchTab('tab-broadcast', this)"><span class="nav-icon">📢</span>Send</button>
+        <button class="nav-item active" id="nav-dash" onclick="switchTab('tab-dash')">
+            <i class="fa-solid fa-chart-pie"></i><span>Dash</span>
+        </button>
+        <button class="nav-item" id="nav-add" onclick="switchTab('tab-add')">
+            <i class="fa-solid fa-plus-circle"></i><span>Add</span>
+        </button>
+        <button class="nav-item" id="nav-list" onclick="switchTab('tab-list')">
+            <i class="fa-solid fa-address-book"></i><span>List</span>
+        </button>
+        <button class="nav-item" id="nav-send" onclick="switchTab('tab-broadcast')">
+            <i class="fa-regular fa-paper-plane"></i><span>Send</span>
+        </button>
     </nav>
 
     <script>
-        let clients = JSON.parse(localStorage.getItem('sakuraClients')) || [];
+        // --- STATE & INIT ---
+        let clients = JSON.parse(localStorage.getItem('quesadaClients')) || [];
         let broadcastQueue = [];
         let currentIndex = 0;
+        let activeFilter = 'all';
 
-        function updateDashboard() {
-            const today = new Date().toISOString().split('T')[0];
-            const todayCount = clients.filter(c => c.date === today).length;
-            const reminderCount = clients.filter(c => c.followUp && c.followUp <= today && c.status !== 'paid').length;
-            const paidCount = clients.filter(c => c.status === 'paid').length;
-
-            document.getElementById('stat-total').innerText = clients.length;
-            document.getElementById('stat-today').innerText = todayCount;
-            document.getElementById('stat-reminders').innerText = reminderCount;
-            document.getElementById('stat-paid').innerText = paidCount;
-            document.getElementById('dateDisplay').innerText = new Date().toLocaleDateString();
+        // --- UTILITIES ---
+        const $ = (id) => document.getElementById(id);
+        const todayStr = () => new Date().toISOString().split('T')[0];
+        
+        function showToast(msg, icon = 'check-circle') {
+            const container = $('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.innerHTML = `<i class="fa-solid fa-${icon}"></i> ${msg}`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
         }
 
         function saveData() {
-            localStorage.setItem('sakuraClients', JSON.stringify(clients));
+            localStorage.setItem('quesadaClients', JSON.stringify(clients));
             updateDashboard();
-            if(document.getElementById('tab-list').classList.contains('active')) renderClients();
         }
 
-        function switchTab(tabId, btn) {
+        function cleanPhone(p) {
+            return p.replace(/\D/g, ''); // Removes all non-numeric characters
+        }
+
+        // --- NAVIGATION ---
+        function switchTab(tabId) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
-            if(tabId === 'tab-list') {
-                document.getElementById('searchBar').value = ''; // Clear search to show all
-                renderClients();
-            }
+            
+            $(tabId).classList.add('active');
+            
+            // Highlight nav
+            if(tabId === 'tab-dash') $('nav-dash').classList.add('active');
+            if(tabId === 'tab-add') $('nav-add').classList.add('active');
+            if(tabId === 'tab-list') { $('nav-list').classList.add('active'); renderClients(); }
+            if(tabId === 'tab-broadcast') $('nav-send').classList.add('active');
+
+            if(tabId === 'tab-dash') updateDashboard();
         }
 
-        document.getElementById('clientForm').onsubmit = (e) => {
+        // --- CORE FUNCTIONS ---
+        function updateDashboard() {
+            const today = todayStr();
+            const reminderCount = clients.filter(c => c.followUp && c.followUp <= today && c.status !== 'paid').length;
+            
+            $('stat-total').innerText = clients.length;
+            $('stat-reminders').innerText = reminderCount;
+            $('dateDisplay').innerText = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+
+        // --- FORM HANDLING ---
+        $('clientForm').onsubmit = (e) => {
             e.preventDefault();
-            const idx = parseInt(document.getElementById('editIndex').value);
-            const noteText = document.getElementById('newNote').value.trim();
+            const idx = parseInt($('editIndex').value);
+            const noteText = $('newNote').value.trim();
             
             const clientData = {
-                date: document.getElementById('date').value,
-                name: document.getElementById('name').value,
-                phone: document.getElementById('phone').value,
-                followUp: document.getElementById('followUp').value,
-                status: document.getElementById('status').value,
-                address: document.getElementById('address').value,
+                date: $('date').value,
+                name: $('name').value,
+                phone: cleanPhone($('phone').value),
+                followUp: $('followUp').value,
+                status: $('status').value,
+                address: $('address').value,
                 notes: idx === -1 ? [] : (clients[idx].notes || [])
             };
 
@@ -223,145 +450,241 @@
                 clientData.notes.unshift({ date: new Date().toLocaleString(), text: noteText });
             }
 
-            if(idx === -1) clients.push(clientData);
-            else { clients[idx] = clientData; resetForm(); }
+            if(idx === -1) {
+                clients.push(clientData);
+                showToast("New client registered!");
+            } else { 
+                clients[idx] = clientData; 
+                showToast("Client profile updated");
+                resetForm(); 
+            }
             
             saveData();
             e.target.reset();
-            document.getElementById('date').valueAsDate = new Date();
-            alert("Client Data Saved!");
+            $('date').valueAsDate = new Date();
         };
 
+        function resetForm() {
+            $('editIndex').value = "-1";
+            $('formTitle').innerHTML = '<i class="fa-solid fa-user-pen"></i> Client Profile';
+            $('submitBtn').innerText = "Save Client";
+            $('cancelBtn').style.display = "none";
+            $('historyList').style.display = "none";
+            $('date').valueAsDate = new Date();
+            // Allow cancelling back to list if we came from there
+            if($('editIndex').value !== "-1") switchTab('tab-list');
+        }
+
+        // --- LIST & FILTERING ---
+        function setFilter(filterType, btn) {
+            activeFilter = filterType;
+            document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderClients();
+        }
+
         function renderClients() {
-            const grid = document.getElementById('clientGrid');
-            const search = document.getElementById('searchBar').value.toLowerCase();
-            const today = new Date().toISOString().split('T')[0];
+            const grid = $('clientGrid');
+            const search = $('searchBar').value.toLowerCase();
+            const today = todayStr();
             grid.innerHTML = '';
 
-            let visibleCount = 0;
-            const displayList = clients.map((c, i) => ({...c, originalIndex: i})).reverse();
+            // Filter Logic
+            let list = clients.map((c, i) => ({...c, originalIndex: i})).reverse();
+            
+            list = list.filter(c => {
+                const matchesSearch = (c.name + c.phone).toLowerCase().includes(search);
+                if (!matchesSearch) return false;
 
-            displayList.forEach((c) => {
-                const searchString = (c.name + c.phone + (c.address || '')).toLowerCase();
-                
-                if(searchString.includes(search)) {
-                    visibleCount++;
-                    const card = document.createElement('div');
-                    card.className = `client-card`;
-                    if(c.date === today) card.style.borderLeftColor = "var(--accent-color)";
-
-                    const lastNote = c.notes && c.notes.length > 0 ? c.notes[0].text : "No logs yet.";
-                    const isDue = c.followUp && c.followUp <= today && c.status !== 'paid';
-
-                    card.innerHTML = `
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                            <div>
-                                <span class="badge status-${c.status}">${c.status}</span>
-                                ${isDue ? '<span class="badge reminder-due">DUE</span>' : ''}
-                            </div>
-                            <small style="color:#999; font-size:0.6rem;">Added: ${c.date}</small>
-                        </div>
-                        <strong style="font-size:1.1rem;">${c.name}</strong><br>
-                        <small style="color:#666;">📞 ${c.phone}</small>
-                        <div style="background:#f9f9f9; padding:10px; border-radius:10px; font-size:0.75rem; margin:10px 0; color:#444; border:1px solid #eee;">
-                            <strong>Latest Log:</strong> ${lastNote}
-                        </div>
-                        <div class="action-row">
-                            <a href="https://wa.me/${c.phone}" target="_blank" class="btn btn-green">WhatsApp</a>
-                            <button class="btn btn-outline" onclick="editClient(${c.originalIndex})">Edit/Log</button>
-                            <button class="btn btn-red" onclick="deleteClient(${c.originalIndex})" style="max-width:45px;">🗑️</button>
-                        </div>`;
-                    grid.appendChild(card);
-                }
+                if (activeFilter === 'all') return true;
+                if (activeFilter === 'paid') return c.status === 'paid';
+                if (activeFilter === 'vip') return c.status === 'vip';
+                if (activeFilter === 'new') return c.status === 'new';
+                if (activeFilter === 'due') return (c.followUp && c.followUp <= today && c.status !== 'paid');
+                return true;
             });
 
-            document.getElementById('clientCountInfo').innerText = `Showing ${visibleCount} of ${clients.length} clients`;
+            // Empty State
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <p>No clients found for this filter.</p>
+                    </div>`;
+                $('clientCountInfo').innerText = "0 Clients";
+                return;
+            }
+
+            $('clientCountInfo').innerText = `${list.length} Clients Found`;
+
+            list.forEach((c) => {
+                const isDue = c.followUp && c.followUp <= today && c.status !== 'paid';
+                const statusLabel = isDue ? `<span class="status-badge st-due">DUE TODAY</span>` : `<span class="status-badge st-${c.status}">${c.status}</span>`;
+                
+                const card = document.createElement('div');
+                card.className = 'client-card';
+                card.innerHTML = `
+                    <div class="client-header">
+                        <div class="client-info">
+                            <h3>${c.name}</h3>
+                            <span>${c.address || 'No Address'}</span>
+                            <span style="color:var(--primary);">📞 ${c.phone}</span>
+                        </div>
+                        <div style="text-align:right;">
+                            ${statusLabel}
+                            <div style="font-size:0.65rem; color:#94a3b8; margin-top:5px;">${c.date}</div>
+                        </div>
+                    </div>
+                    <div class="action-bar">
+                        <button class="btn-success" onclick="openWhatsApp('${c.phone}', '${c.name}')">
+                            <i class="fa-brands fa-whatsapp"></i> Chat
+                        </button>
+                        <button class="btn-outline" onclick="editClient(${c.originalIndex})">Edit</button>
+                        <button class="btn-icon" onclick="deleteClient(${c.originalIndex})"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- ACTIONS ---
+        function openWhatsApp(phone, name) {
+            // Basic quick chat
+            window.open(`https://wa.me/${phone}`, '_blank');
         }
 
         function editClient(i) {
             const c = clients[i];
-            document.getElementById('editIndex').value = i;
-            document.getElementById('date').value = c.date;
-            document.getElementById('name').value = c.name;
-            document.getElementById('phone').value = c.phone;
-            document.getElementById('followUp').value = c.followUp || '';
-            document.getElementById('status').value = c.status;
-            document.getElementById('address').value = c.address;
-            document.getElementById('newNote').value = '';
+            $('editIndex').value = i;
+            $('date').value = c.date;
+            $('name').value = c.name;
+            $('phone').value = c.phone;
+            $('followUp').value = c.followUp || '';
+            $('status').value = c.status;
+            $('address').value = c.address;
+            $('newNote').value = '';
             
-            const histList = document.getElementById('historyList');
-            const histItems = document.getElementById('historyItems');
+            const histItems = $('historyItems');
             histItems.innerHTML = '';
-            
             if (c.notes && c.notes.length > 0) {
-                histList.style.display = 'block';
+                $('historyList').style.display = 'block';
                 c.notes.forEach(n => {
-                    const item = document.createElement('div');
-                    item.className = 'history-item';
-                    item.innerHTML = `<span class="history-date">${n.date}</span>${n.text}`;
-                    histItems.appendChild(item);
+                    const div = document.createElement('div');
+                    div.style.borderBottom = '1px solid #eee';
+                    div.style.padding = '8px 0';
+                    div.innerHTML = `<strong style="color:var(--primary-dark)">${n.date}</strong><br>${n.text}`;
+                    histItems.appendChild(div);
                 });
-            } else { histList.style.display = 'none'; }
+            } else { $('historyList').style.display = 'none'; }
 
-            document.getElementById('formTitle').innerText = "Update & Log";
-            document.getElementById('submitBtn').innerText = "Save Changes";
-            document.getElementById('cancelBtn').style.display = "block";
-            switchTab('tab-add', document.getElementById('nav-add'));
+            $('formTitle').innerText = "Update Client";
+            $('submitBtn').innerText = "Save Changes";
+            $('cancelBtn').style.display = "block";
+            switchTab('tab-add');
         }
 
-        function deleteClient(i) { if(confirm("Are you sure you want to delete this client?")) { clients.splice(i, 1); saveData(); } }
+        function deleteClient(i) { 
+            if(confirm("Are you sure you want to permanently delete this client?")) { 
+                clients.splice(i, 1); 
+                saveData(); 
+                renderClients();
+                showToast("Client deleted", "trash-can");
+            } 
+        }
 
-        function resetForm() {
-            document.getElementById('editIndex').value = "-1";
-            document.getElementById('formTitle').innerText = "Client Details";
-            document.getElementById('submitBtn').innerText = "Save Account";
-            document.getElementById('cancelBtn').style.display = "none";
-            document.getElementById('historyList').style.display = "none";
+        // --- IMPORT / EXPORT ---
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(clients));
+            const dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", `Quesada_CRM_Backup_${todayStr()}.json`);
+            dl.click();
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if(confirm("Merge with existing data? (Cancel to Replace)")) {
+                        clients = [...clients, ...imported];
+                    } else {
+                        clients = imported;
+                    }
+                    saveData();
+                    showToast("Data restored successfully");
+                } catch (err) { showToast("Invalid File", "triangle-exclamation"); }
+            };
+            reader.readAsText(file);
         }
 
         function exportCSV() {
-            if(clients.length === 0) return alert("No clients to export.");
-            let csv = "\uFEFFDate,Name,Phone,Status,Address,LatestNote\n";
-            clients.forEach(c => {
-                const note = c.notes && c.notes.length > 0 ? c.notes[0].text.replace(/"/g, '""') : "";
-                csv += `${c.date},"${c.name}","${c.phone}","${c.status}","${c.address || ''}","${note}"\n`;
-            });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.setAttribute("download", "Clients_Export.csv");
-            link.click();
+            let csv = "\uFEFFDate,Name,Phone,Status,FollowUp,Address\n";
+            clients.forEach(c => csv += `${c.date},"${c.name}",'${c.phone},${c.status},${c.followUp||''},"${c.address||''}"\n`);
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('href', url);
+            a.setAttribute('download', 'Clients.csv');
+            a.click();
         }
 
+        // --- BROADCAST STEPPER ---
         function startStepper() {
             broadcastQueue = [...clients];
-            if(broadcastQueue.length === 0) return alert("No clients in database.");
+            
+            if(broadcastQueue.length === 0) return showToast("No clients to message.", "circle-exclamation");
+            
+            const rawMsg = $('broadcastMsg').value.trim();
+            if(!rawMsg) return showToast("Please enter a message first.", "pen");
+
             currentIndex = 0;
-            document.getElementById('stepperUI').style.display = 'block';
-            document.getElementById('broadcastControls').style.display = 'none';
+            $('stepperUI').style.display = 'block';
+            $('broadcastControls').style.display = 'none';
             loadStep();
         }
+
         function loadStep() {
-            if(currentIndex >= broadcastQueue.length) { cancelStepper(); return alert("Broadcast complete!"); }
+            if(currentIndex >= broadcastQueue.length) { 
+                cancelStepper(); 
+                return showToast("Broadcast finished!", "flag-checkered"); 
+            }
             const c = broadcastQueue[currentIndex];
-            document.getElementById('stepName').innerText = c.name;
-            document.getElementById('stepProgress').innerText = `${currentIndex + 1} / ${broadcastQueue.length}`;
+            $('stepName').innerText = c.name;
+            $('stepProgress').innerText = `Client ${currentIndex + 1} of ${broadcastQueue.length}`;
         }
+
         function sendCurrentStep() {
-            const msg = encodeURIComponent(document.getElementById('broadcastMsg').value);
-            if(!msg) return alert("Please type a message first.");
-            window.open(`https://wa.me/${broadcastQueue[currentIndex].phone}?text=${msg}`, '_blank');
+            const c = broadcastQueue[currentIndex];
+            let rawMsg = $('broadcastMsg').value;
+            
+            // Dynamic name replacement
+            const firstName = c.name.split(' ')[0]; 
+            let finalMsg = rawMsg.replace(/{name}/g, firstName);
+
+            const url = `https://wa.me/${c.phone}?text=${encodeURIComponent(finalMsg)}`;
+            window.open(url, '_blank');
+            
             currentIndex++;
             loadStep();
         }
-        function skipStep() { currentIndex++; loadStep(); }
-        function cancelStepper() {
-            document.getElementById('stepperUI').style.display = 'none';
-            document.getElementById('broadcastControls').style.display = 'block';
+
+        function skipStep() { 
+            currentIndex++; 
+            loadStep(); 
         }
 
-        document.getElementById('date').valueAsDate = new Date();
-        updateDashboard();
+        function cancelStepper() {
+            $('stepperUI').style.display = 'none';
+            $('broadcastControls').style.display = 'block';
+        }
+
+        // --- INITIALIZATION ---
+        // This sets the current date in the form
+        $('date').valueAsDate = new Date();
+        
+        // This launches the dashboard immediately
+        switchTab('tab-dash');
     </script>
 </body>
 </html>
