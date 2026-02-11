@@ -14,7 +14,6 @@
             --bg-color: #f8f9fa;
             --text-color: #2d3436;
             --accent-color: #d65d7a;
-            --accent-hover: #c44d6a;
             --card-bg: #ffffff;
             --border-radius: 20px;
             --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
@@ -22,17 +21,19 @@
         }
 
         body { font-family: var(--font-main); background-color: var(--bg-color); color: var(--text-color); margin: 0; padding-bottom: 90px; }
-        
         .app-header { background: white; padding: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #eee; }
         .app-header h1 { margin: 0; font-size: 1.1rem; color: var(--accent-color); letter-spacing: 1px; text-transform: uppercase; }
-
         .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
         
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
-        .stat-card { background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center; border-bottom: 4px solid var(--accent-color); }
-        .stat-card span { display: block; font-size: 2rem; font-weight: bold; color: var(--accent-color); }
-        .stat-card label { font-size: 0.8rem; color: #888; text-transform: uppercase; }
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 25px; }
+        .stat-card { background: white; padding: 15px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center; border-bottom: 4px solid var(--accent-color); }
+        .stat-card span { display: block; font-size: 1.8rem; font-weight: bold; color: var(--accent-color); }
+        .stat-card label { font-size: 0.7rem; color: #888; text-transform: uppercase; font-weight: 600; }
+        .stat-card.alert { border-bottom-color: #ff7675; }
+        .stat-card.alert span { color: #ff7675; }
 
+        /* Nav */
         .nav-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -5px 20px rgba(0,0,0,0.05); z-index: 999; }
         .nav-item { border: none; background: none; flex: 1; padding: 5px; text-align: center; font-size: 0.75rem; color: #b2bec3; cursor: pointer; transition: 0.3s; }
         .nav-item.active { color: var(--accent-color); }
@@ -42,32 +43,32 @@
         .section.active { display: block; }
 
         .card { background: var(--card-bg); padding: 25px; border-radius: var(--border-radius); box-shadow: var(--shadow); margin-bottom: 20px; }
-        .card h2 { margin-top: 0; font-size: 1.2rem; margin-bottom: 20px; color: #636e72; }
         
-        input, textarea { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #f1f2f6; border-radius: 12px; box-sizing: border-box; font-size: 1rem; background: #fdfdfd; }
-        input:focus { outline: none; border-color: var(--accent-color); background: #fff; }
+        input, textarea, select { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #f1f2f6; border-radius: 12px; box-sizing: border-box; font-size: 1rem; background: #fdfdfd; appearance: none; }
+        input:focus, select:focus { outline: none; border-color: var(--accent-color); background: #fff; }
 
-        .btn { background-color: var(--accent-color); color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; transition: 0.3s; }
-        .btn:active { transform: scale(0.98); }
+        .btn { background-color: var(--accent-color); color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; transition: 0.3s; display: block; box-sizing: border-box; text-align: center; }
         .btn-outline { background: transparent; border: 2px solid var(--accent-color); color: var(--accent-color); }
-        .btn-green { background-color: #00b894; }
+        .btn-green { background-color: #25D366; }
+        .btn-blue { background-color: #0984e3; }
         .btn-red { background-color: #ff7675; }
 
-        .tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-        #importFile { display: none; }
+        .client-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 18px; box-shadow: var(--shadow); border-left: 5px solid #dfe6e9; position: relative; }
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 0.6rem; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; color: white; }
+        .status-new { background-color: #fab1a0; }
+        .status-followup { background-color: #fdcb6e; }
+        .status-paid { background-color: #55efc4; color: #00b894; }
+        .status-vip { background-color: #a29bfe; }
+        .reminder-due { background-color: #ff7675; margin-left: 4px; }
 
-        .client-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 18px; box-shadow: var(--shadow); position: relative; border-left: 5px solid #dfe6e9; }
-        .client-card.new-today { border-left-color: var(--accent-color); }
-        .action-row { display: flex; gap: 8px; margin-top: 15px; }
-        .action-row button { flex: 1; padding: 10px; font-size: 0.8rem; border-radius: 8px; }
+        .history-item { background: #f8f9fa; padding: 8px; border-radius: 8px; margin-bottom: 5px; font-size: 0.8rem; border-left: 2px solid #ddd; }
+        .history-date { font-size: 0.6rem; color: #999; display: block; }
 
-        /* Broadcast Queue Styles */
-        .queue-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #f1f2f6; }
-        .queue-info { flex: 1; }
-        .queue-info strong { display: block; font-size: 0.9rem; }
-        .queue-info span { font-size: 0.75rem; color: #888; }
-        .btn-mini { width: auto; padding: 8px 15px; font-size: 0.75rem; background: #25D366; }
-        .btn-mini.was-sent { background: #b2bec3; }
+        .action-row { display: flex; gap: 8px; margin-top: 10px; }
+        .action-row button, .action-row a { flex: 1; padding: 10px; font-size: 0.75rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        #listHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 5px; }
+        #clientCountInfo { font-size: 0.8rem; color: #888; font-weight: bold; }
 
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
@@ -75,7 +76,7 @@
 <body>
 
     <header class="app-header">
-        <h1>Quesada System</h1>
+        <h1>Quesada CRM</h1>
         <div id="dateDisplay" style="font-size: 0.7rem; font-weight: bold; background: #eee; padding: 4px 10px; border-radius: 20px;"></div>
     </header>
 
@@ -83,34 +84,48 @@
         
         <div id="tab-dash" class="section active">
             <div class="stats-grid">
-                <div class="stat-card">
-                    <span id="stat-total">0</span>
-                    <label>Total Clients</label>
-                </div>
-                <div class="stat-card">
-                    <span id="stat-today">0</span>
-                    <label>New Today</label>
-                </div>
+                <div class="stat-card"><span id="stat-total">0</span><label>Total Saved</label></div>
+                <div class="stat-card alert"><span id="stat-reminders">0</span><label>Due Today</label></div>
+                <div class="stat-card"><span id="stat-paid">0</span><label>Paid</label></div>
+                <div class="stat-card"><span id="stat-today">0</span><label>New Today</label></div>
             </div>
-            
-            <div class="card">
-                <h2>Quick Actions</h2>
-                <button class="btn btn-outline" style="margin-bottom:10px;" onclick="switchTab('tab-add', document.getElementById('nav-add'))">➕ Add New Client</button>
-                <button class="btn btn-outline" onclick="switchTab('tab-broadcast', document.getElementById('nav-send'))">📢 Send Broadcast</button>
-            </div>
+            <button class="btn btn-outline" onclick="switchTab('tab-add', document.getElementById('nav-add'))">➕ Add New Client</button>
         </div>
 
         <div id="tab-add" class="section">
             <div class="card">
-                <h2>Client Details</h2>
+                <h2 id="formTitle" style="margin-top:0;">Client Details</h2>
                 <form id="clientForm">
                     <input type="hidden" id="editIndex" value="-1">
-                    <label style="font-size: 0.8rem; color: #888;">Registration Date</label>
-                    <input type="date" id="date" required>
                     <input type="text" id="name" placeholder="Full Name" required>
-                    <input type="number" id="phone" placeholder="WhatsApp (e.g. 639...)" required>
+                    <input type="number" id="phone" placeholder="WhatsApp Number" required>
+                    
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                        <div>
+                            <label style="font-size: 0.7rem; color: #888;">Registered</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.7rem; color: #888;">Next Contact</label>
+                            <input type="date" id="followUp">
+                        </div>
+                    </div>
+
+                    <select id="status">
+                        <option value="new">🆕 New Inquiry</option>
+                        <option value="followup">⏳ Follow-up</option>
+                        <option value="paid">✅ Closed / Paid</option>
+                        <option value="vip">💎 VIP</option>
+                    </select>
+
                     <input type="text" id="address" placeholder="Address">
-                    <textarea id="remarks" rows="3" placeholder="Additional Remarks..."></textarea>
+                    <textarea id="newNote" rows="2" placeholder="Add a new note here..."></textarea>
+                    
+                    <div id="historyList" style="display:none; margin-top:10px;">
+                        <label style="font-size: 0.7rem; color: #888;">Recent Logs:</label>
+                        <div id="historyItems" style="max-height: 150px; overflow-y: auto;"></div>
+                    </div>
+
                     <button type="submit" class="btn" id="submitBtn">Save Account</button>
                     <button type="button" class="btn btn-red" id="cancelBtn" style="margin-top:10px; display:none;" onclick="resetForm()">Cancel Edit</button>
                 </form>
@@ -118,33 +133,30 @@
         </div>
 
         <div id="tab-list" class="section">
-            <div class="tools-row">
-                <button class="btn btn-outline" onclick="exportData()">📤 Backup</button>
-                <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📥 Restore</button>
-                <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+            <div id="listHeader">
+                <div id="clientCountInfo">Showing all clients</div>
+                <button class="btn btn-outline" onclick="exportCSV()" style="width: auto; padding: 5px 12px; font-size: 0.7rem;">📊 Export Excel</button>
             </div>
-            
-            <input type="text" id="searchBar" placeholder="🔍 Search database..." onkeyup="renderClients()">
+            <input type="text" id="searchBar" placeholder="🔍 Search by name, phone or address..." onkeyup="renderClients()">
             <div id="clientGrid"></div>
         </div>
 
         <div id="tab-broadcast" class="section">
             <div class="card">
-                <h2>📢 Broadcast Messaging</h2>
-                <textarea id="broadcastMsg" rows="4" placeholder="Type message once, then send to all or individually..." oninput="updateQueueUI()"></textarea>
-                
-                <div style="margin-bottom: 20px;">
-                    <button class="btn btn-green" onclick="startBulkSend()">🚀 Start Auto-Send (All)</button>
-                    <div id="status" style="margin-top:10px; text-align:center; font-weight:bold; color: var(--accent-color); display:none;"></div>
-                </div>
-
-                <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 15px;">
-                
-                <h3>Manual Checklist</h3>
-                <input type="text" id="searchQueue" placeholder="🔍 Filter list to send..." onkeyup="updateQueueUI()" style="padding: 10px; font-size: 0.9rem;">
-                
-                <div id="broadcastQueue" style="max-height: 400px; overflow-y: auto; background: #fff; border-radius: 12px; border: 1px solid #f1f2f6;">
+                <h2>📢 Message All</h2>
+                <textarea id="broadcastMsg" rows="4" placeholder="Type your WhatsApp message..."></textarea>
+                <div id="stepperUI" style="display:none; text-align:center;">
+                    <div style="background:#f1f2f6; padding:15px; border-radius:18px; margin-bottom:15px;">
+                        <span id="stepProgress" style="font-weight:bold; color:var(--accent-color); font-size: 0.8rem;">1/1</span>
+                        <h3 id="stepName" style="margin:5px 0;">Name</h3>
                     </div>
+                    <button class="btn btn-green" onclick="sendCurrentStep()">➤ Send Message</button>
+                    <button class="btn btn-outline" onclick="skipStep()" style="margin-top:10px;">Skip</button>
+                    <button class="btn btn-red" onclick="cancelStepper()" style="margin-top:10px;">Exit</button>
+                </div>
+                <div id="broadcastControls">
+                    <button class="btn" onclick="startStepper()">🚀 Start Broadcast Mode</button>
+                </div>
             </div>
         </div>
 
@@ -159,43 +171,26 @@
 
     <script>
         let clients = JSON.parse(localStorage.getItem('sakuraClients')) || [];
+        let broadcastQueue = [];
+        let currentIndex = 0;
 
         function updateDashboard() {
             const today = new Date().toISOString().split('T')[0];
             const todayCount = clients.filter(c => c.date === today).length;
+            const reminderCount = clients.filter(c => c.followUp && c.followUp <= today && c.status !== 'paid').length;
+            const paidCount = clients.filter(c => c.status === 'paid').length;
+
             document.getElementById('stat-total').innerText = clients.length;
             document.getElementById('stat-today').innerText = todayCount;
-            document.getElementById('dateDisplay').innerText = new Date().toDateString();
+            document.getElementById('stat-reminders').innerText = reminderCount;
+            document.getElementById('stat-paid').innerText = paidCount;
+            document.getElementById('dateDisplay').innerText = new Date().toLocaleDateString();
         }
 
         function saveData() {
             localStorage.setItem('sakuraClients', JSON.stringify(clients));
-            renderClients();
             updateDashboard();
-            updateQueueUI();
-        }
-
-        function exportData() {
-            if(clients.length === 0) return alert("Nothing to backup.");
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(clients));
-            const dl = document.createElement('a');
-            dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `Quesada_Backup_${new Date().toLocaleDateString()}.json`);
-            dl.click();
-        }
-
-        function importData(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    clients = confirm("Combine with current data?") ? [...clients, ...imported] : imported;
-                    saveData();
-                } catch (err) { alert("Error reading file."); }
-            };
-            reader.readAsText(file);
+            if(document.getElementById('tab-list').classList.contains('active')) renderClients();
         }
 
         function switchTab(tabId, btn) {
@@ -203,26 +198,38 @@
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             btn.classList.add('active');
-            if(tabId === 'tab-list') renderClients();
-            if(tabId === 'tab-broadcast') updateQueueUI();
-            if(tabId === 'tab-dash') updateDashboard();
+            if(tabId === 'tab-list') {
+                document.getElementById('searchBar').value = ''; // Clear search to show all
+                renderClients();
+            }
         }
 
         document.getElementById('clientForm').onsubmit = (e) => {
             e.preventDefault();
-            const idx = document.getElementById('editIndex').value;
-            const data = {
+            const idx = parseInt(document.getElementById('editIndex').value);
+            const noteText = document.getElementById('newNote').value.trim();
+            
+            const clientData = {
                 date: document.getElementById('date').value,
                 name: document.getElementById('name').value,
                 phone: document.getElementById('phone').value,
+                followUp: document.getElementById('followUp').value,
+                status: document.getElementById('status').value,
                 address: document.getElementById('address').value,
-                remarks: document.getElementById('remarks').value
+                notes: idx === -1 ? [] : (clients[idx].notes || [])
             };
-            if(idx === "-1") clients.push(data);
-            else { clients[idx] = data; resetForm(); }
+
+            if (noteText) {
+                clientData.notes.unshift({ date: new Date().toLocaleString(), text: noteText });
+            }
+
+            if(idx === -1) clients.push(clientData);
+            else { clients[idx] = clientData; resetForm(); }
+            
             saveData();
             e.target.reset();
             document.getElementById('date').valueAsDate = new Date();
+            alert("Client Data Saved!");
         };
 
         function renderClients() {
@@ -230,21 +237,45 @@
             const search = document.getElementById('searchBar').value.toLowerCase();
             const today = new Date().toISOString().split('T')[0];
             grid.innerHTML = '';
-            clients.forEach((c, i) => {
-                if(c.name.toLowerCase().includes(search)) {
+
+            let visibleCount = 0;
+            const displayList = clients.map((c, i) => ({...c, originalIndex: i})).reverse();
+
+            displayList.forEach((c) => {
+                const searchString = (c.name + c.phone + (c.address || '')).toLowerCase();
+                
+                if(searchString.includes(search)) {
+                    visibleCount++;
                     const card = document.createElement('div');
-                    card.className = `client-card ${c.date === today ? 'new-today' : ''}`;
+                    card.className = `client-card`;
+                    if(c.date === today) card.style.borderLeftColor = "var(--accent-color)";
+
+                    const lastNote = c.notes && c.notes.length > 0 ? c.notes[0].text : "No logs yet.";
+                    const isDue = c.followUp && c.followUp <= today && c.status !== 'paid';
+
                     card.innerHTML = `
-                        <div style="font-size:0.7rem; color: #d65d7a; font-weight:bold;">${c.date}</div>
-                        <strong>${c.name}</strong><br>
-                        <small>📞 ${c.phone}</small><br>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <span class="badge status-${c.status}">${c.status}</span>
+                                ${isDue ? '<span class="badge reminder-due">DUE</span>' : ''}
+                            </div>
+                            <small style="color:#999; font-size:0.6rem;">Added: ${c.date}</small>
+                        </div>
+                        <strong style="font-size:1.1rem;">${c.name}</strong><br>
+                        <small style="color:#666;">📞 ${c.phone}</small>
+                        <div style="background:#f9f9f9; padding:10px; border-radius:10px; font-size:0.75rem; margin:10px 0; color:#444; border:1px solid #eee;">
+                            <strong>Latest Log:</strong> ${lastNote}
+                        </div>
                         <div class="action-row">
-                            <button class="btn btn-outline" onclick="editClient(${i})">Edit</button>
-                            <button class="btn btn-red" onclick="deleteClient(${i})">Del</button>
+                            <a href="https://wa.me/${c.phone}" target="_blank" class="btn btn-green">WhatsApp</a>
+                            <button class="btn btn-outline" onclick="editClient(${c.originalIndex})">Edit/Log</button>
+                            <button class="btn btn-red" onclick="deleteClient(${c.originalIndex})" style="max-width:45px;">🗑️</button>
                         </div>`;
                     grid.appendChild(card);
                 }
             });
+
+            document.getElementById('clientCountInfo').innerText = `Showing ${visibleCount} of ${clients.length} clients`;
         }
 
         function editClient(i) {
@@ -253,61 +284,80 @@
             document.getElementById('date').value = c.date;
             document.getElementById('name').value = c.name;
             document.getElementById('phone').value = c.phone;
+            document.getElementById('followUp').value = c.followUp || '';
+            document.getElementById('status').value = c.status;
             document.getElementById('address').value = c.address;
-            document.getElementById('remarks').value = c.remarks;
-            document.getElementById('submitBtn').innerText = "Update Account";
+            document.getElementById('newNote').value = '';
+            
+            const histList = document.getElementById('historyList');
+            const histItems = document.getElementById('historyItems');
+            histItems.innerHTML = '';
+            
+            if (c.notes && c.notes.length > 0) {
+                histList.style.display = 'block';
+                c.notes.forEach(n => {
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+                    item.innerHTML = `<span class="history-date">${n.date}</span>${n.text}`;
+                    histItems.appendChild(item);
+                });
+            } else { histList.style.display = 'none'; }
+
+            document.getElementById('formTitle').innerText = "Update & Log";
+            document.getElementById('submitBtn').innerText = "Save Changes";
             document.getElementById('cancelBtn').style.display = "block";
             switchTab('tab-add', document.getElementById('nav-add'));
         }
 
-        function deleteClient(i) { if(confirm("Confirm Delete?")) { clients.splice(i, 1); saveData(); } }
+        function deleteClient(i) { if(confirm("Are you sure you want to delete this client?")) { clients.splice(i, 1); saveData(); } }
+
         function resetForm() {
             document.getElementById('editIndex').value = "-1";
+            document.getElementById('formTitle').innerText = "Client Details";
             document.getElementById('submitBtn').innerText = "Save Account";
             document.getElementById('cancelBtn').style.display = "none";
+            document.getElementById('historyList').style.display = "none";
         }
 
-        // --- UPDATED SEND TAB LOGIC ---
-        function updateQueueUI() {
-            const queueDiv = document.getElementById('broadcastQueue');
-            const search = document.getElementById('searchQueue').value.toLowerCase();
-            const msg = encodeURIComponent(document.getElementById('broadcastMsg').value);
-            queueDiv.innerHTML = '';
-            
-            clients.forEach((c, i) => {
-                if(c.name.toLowerCase().includes(search)) {
-                    const item = document.createElement('div');
-                    item.className = 'queue-item';
-                    item.innerHTML = `
-                        <div class="queue-info">
-                            <strong>${c.name}</strong>
-                            <span>${c.phone}</span>
-                        </div>
-                        <button class="btn btn-mini" onclick="manualSend('${c.phone}', '${msg}', this)">SEND ➤</button>
-                    `;
-                    queueDiv.appendChild(item);
-                }
+        function exportCSV() {
+            if(clients.length === 0) return alert("No clients to export.");
+            let csv = "\uFEFFDate,Name,Phone,Status,Address,LatestNote\n";
+            clients.forEach(c => {
+                const note = c.notes && c.notes.length > 0 ? c.notes[0].text.replace(/"/g, '""') : "";
+                csv += `${c.date},"${c.name}","${c.phone}","${c.status}","${c.address || ''}","${note}"\n`;
             });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", "Clients_Export.csv");
+            link.click();
         }
 
-        function manualSend(phone, msg, btn) {
-            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
-            btn.innerText = "SENT ✓";
-            btn.classList.add('was-sent');
+        function startStepper() {
+            broadcastQueue = [...clients];
+            if(broadcastQueue.length === 0) return alert("No clients in database.");
+            currentIndex = 0;
+            document.getElementById('stepperUI').style.display = 'block';
+            document.getElementById('broadcastControls').style.display = 'none';
+            loadStep();
         }
-
-        async function startBulkSend() {
+        function loadStep() {
+            if(currentIndex >= broadcastQueue.length) { cancelStepper(); return alert("Broadcast complete!"); }
+            const c = broadcastQueue[currentIndex];
+            document.getElementById('stepName').innerText = c.name;
+            document.getElementById('stepProgress').innerText = `${currentIndex + 1} / ${broadcastQueue.length}`;
+        }
+        function sendCurrentStep() {
             const msg = encodeURIComponent(document.getElementById('broadcastMsg').value);
-            if(!msg) return alert("Type a message first.");
-            if(!confirm(`Auto-send to ${clients.length} clients?`)) return;
-            const status = document.getElementById('status');
-            status.style.display = "block";
-            for(let i=0; i<clients.length; i++) {
-                status.innerText = `Sending ${i+1}/${clients.length}...`;
-                window.open(`https://wa.me/${clients[i].phone}?text=${msg}`, '_blank');
-                await new Promise(r => setTimeout(r, 4000));
-            }
-            status.innerText = "✅ Done!";
+            if(!msg) return alert("Please type a message first.");
+            window.open(`https://wa.me/${broadcastQueue[currentIndex].phone}?text=${msg}`, '_blank');
+            currentIndex++;
+            loadStep();
+        }
+        function skipStep() { currentIndex++; loadStep(); }
+        function cancelStepper() {
+            document.getElementById('stepperUI').style.display = 'none';
+            document.getElementById('broadcastControls').style.display = 'block';
         }
 
         document.getElementById('date').valueAsDate = new Date();
