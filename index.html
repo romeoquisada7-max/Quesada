@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#d65d7a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Quesada CRM">
     <title>Quesada Personal System</title>
     
     <style>
@@ -21,17 +22,17 @@
         }
 
         body { font-family: var(--font-main); background-color: var(--bg-color); color: var(--text-color); margin: 0; padding-bottom: 90px; }
+        
         .app-header { background: white; padding: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #eee; }
         .app-header h1 { margin: 0; font-size: 1.1rem; color: var(--accent-color); letter-spacing: 1px; text-transform: uppercase; }
+
         .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
         
-        /* Stats */
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
         .stat-card { background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); text-align: center; border-bottom: 4px solid var(--accent-color); }
         .stat-card span { display: block; font-size: 2rem; font-weight: bold; color: var(--accent-color); }
         .stat-card label { font-size: 0.8rem; color: #888; text-transform: uppercase; }
 
-        /* Navigation */
         .nav-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -5px 20px rgba(0,0,0,0.05); z-index: 999; }
         .nav-item { border: none; background: none; flex: 1; padding: 5px; text-align: center; font-size: 0.75rem; color: #b2bec3; cursor: pointer; transition: 0.3s; }
         .nav-item.active { color: var(--accent-color); }
@@ -41,20 +42,32 @@
         .section.active { display: block; }
 
         .card { background: var(--card-bg); padding: 25px; border-radius: var(--border-radius); box-shadow: var(--shadow); margin-bottom: 20px; }
-        input, textarea { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #f1f2f6; border-radius: 12px; box-sizing: border-box; font-size: 1rem; background: #fdfdfd; }
+        .card h2 { margin-top: 0; font-size: 1.2rem; margin-bottom: 20px; color: #636e72; }
         
+        input, textarea { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #f1f2f6; border-radius: 12px; box-sizing: border-box; font-size: 1rem; background: #fdfdfd; }
+        input:focus { outline: none; border-color: var(--accent-color); background: #fff; }
+
         .btn { background-color: var(--accent-color); color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; transition: 0.3s; }
+        .btn:active { transform: scale(0.98); }
         .btn-outline { background: transparent; border: 2px solid var(--accent-color); color: var(--accent-color); }
         .btn-green { background-color: #00b894; }
         .btn-red { background-color: #ff7675; }
 
-        input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent-color); margin-right: 12px; cursor: pointer; }
-        .select-header { display: flex; align-items: center; background: #fff0f3; padding: 12px 15px; border-radius: 10px; margin-bottom: 15px; font-weight: bold; font-size: 0.85rem; }
+        .tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        #importFile { display: none; }
 
-        .client-card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 18px; box-shadow: var(--shadow); border-left: 5px solid #dfe6e9; }
-        .queue-item { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #f1f2f6; }
-        .queue-text strong { display: block; font-size: 0.95rem; }
-        .queue-text span { font-size: 0.8rem; color: #888; }
+        .client-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 18px; box-shadow: var(--shadow); position: relative; border-left: 5px solid #dfe6e9; }
+        .client-card.new-today { border-left-color: var(--accent-color); }
+        .action-row { display: flex; gap: 8px; margin-top: 15px; }
+        .action-row button { flex: 1; padding: 10px; font-size: 0.8rem; border-radius: 8px; }
+
+        /* Broadcast Queue Styles */
+        .queue-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #f1f2f6; }
+        .queue-info { flex: 1; }
+        .queue-info strong { display: block; font-size: 0.9rem; }
+        .queue-info span { font-size: 0.75rem; color: #888; }
+        .btn-mini { width: auto; padding: 8px 15px; font-size: 0.75rem; background: #25D366; }
+        .btn-mini.was-sent { background: #b2bec3; }
 
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
@@ -62,7 +75,7 @@
 <body>
 
     <header class="app-header">
-        <h1>Quesada v8.0</h1>
+        <h1>Quesada System</h1>
         <div id="dateDisplay" style="font-size: 0.7rem; font-weight: bold; background: #eee; padding: 4px 10px; border-radius: 20px;"></div>
     </header>
 
@@ -70,63 +83,68 @@
         
         <div id="tab-dash" class="section active">
             <div class="stats-grid">
-                <div class="stat-card"><span id="stat-total">0</span><label>Total Clients</label></div>
-                <div class="stat-card"><span id="stat-today">0</span><label>Today's Entry</label></div>
+                <div class="stat-card">
+                    <span id="stat-total">0</span>
+                    <label>Total Clients</label>
+                </div>
+                <div class="stat-card">
+                    <span id="stat-today">0</span>
+                    <label>New Today</label>
+                </div>
             </div>
+            
             <div class="card">
                 <h2>Quick Actions</h2>
                 <button class="btn btn-outline" style="margin-bottom:10px;" onclick="switchTab('tab-add', document.getElementById('nav-add'))">➕ Add New Client</button>
-                <button class="btn btn-outline" onclick="switchTab('tab-broadcast', document.getElementById('nav-send'))">📢 Go to Broadcast</button>
+                <button class="btn btn-outline" onclick="switchTab('tab-broadcast', document.getElementById('nav-send'))">📢 Send Broadcast</button>
             </div>
         </div>
 
         <div id="tab-add" class="section">
             <div class="card">
-                <h2>New Entry</h2>
+                <h2>Client Details</h2>
                 <form id="clientForm">
                     <input type="hidden" id="editIndex" value="-1">
+                    <label style="font-size: 0.8rem; color: #888;">Registration Date</label>
                     <input type="date" id="date" required>
                     <input type="text" id="name" placeholder="Full Name" required>
-                    <input type="number" id="phone" placeholder="WhatsApp (639...)" required>
+                    <input type="number" id="phone" placeholder="WhatsApp (e.g. 639...)" required>
                     <input type="text" id="address" placeholder="Address">
-                    <textarea id="remarks" rows="3" placeholder="Notes..."></textarea>
-                    <button type="submit" class="btn" id="submitBtn">Save Record</button>
-                    <button type="button" class="btn btn-red" id="cancelBtn" style="margin-top:10px; display:none;" onclick="resetForm()">Cancel</button>
+                    <textarea id="remarks" rows="3" placeholder="Additional Remarks..."></textarea>
+                    <button type="submit" class="btn" id="submitBtn">Save Account</button>
+                    <button type="button" class="btn btn-red" id="cancelBtn" style="margin-top:10px; display:none;" onclick="resetForm()">Cancel Edit</button>
                 </form>
             </div>
         </div>
 
         <div id="tab-list" class="section">
-            <div class="card" style="padding:15px;">
-                <div class="stats-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 15px;">
-                    <button class="btn btn-outline" style="padding:8px; font-size:0.8rem;" onclick="exportData()">📤 Backup</button>
-                    <button class="btn btn-outline" style="padding:8px; font-size:0.8rem;" onclick="document.getElementById('importFile').click()">📥 Restore</button>
-                </div>
-                <input type="file" id="importFile" accept=".json" onchange="importData(event)" style="display:none;">
-                <input type="text" id="searchBar" placeholder="🔍 Search database..." onkeyup="renderClients()">
-                <div id="clientGrid"></div>
+            <div class="tools-row">
+                <button class="btn btn-outline" onclick="exportData()">📤 Backup</button>
+                <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📥 Restore</button>
+                <input type="file" id="importFile" accept=".json" onchange="importData(event)">
             </div>
+            
+            <input type="text" id="searchBar" placeholder="🔍 Search database..." onkeyup="renderClients()">
+            <div id="clientGrid"></div>
         </div>
 
         <div id="tab-broadcast" class="section">
             <div class="card">
                 <h2>📢 Broadcast Messaging</h2>
-                <textarea id="broadcastMsg" rows="4" placeholder="Type your message here..."></textarea>
+                <textarea id="broadcastMsg" rows="4" placeholder="Type message once, then send to all or individually..." oninput="updateQueueUI()"></textarea>
                 
-                <div class="select-header">
-                    <input type="checkbox" id="selectAll" onclick="toggleAll(this)">
-                    <span>SELECT ALL (<span id="selectedCount">0</span> Selected)</span>
+                <div style="margin-bottom: 20px;">
+                    <button class="btn btn-green" onclick="startBulkSend()">🚀 Start Auto-Send (All)</button>
+                    <div id="status" style="margin-top:10px; text-align:center; font-weight:bold; color: var(--accent-color); display:none;"></div>
                 </div>
 
-                <button class="btn btn-green" onclick="sendSelected()">🚀 Send & Auto-Close (3s)</button>
-                <div id="status" style="margin-top:10px; text-align:center; font-weight:bold; color: var(--accent-color); display:none;"></div>
-
-                <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+                <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 15px;">
                 
-                <input type="text" id="searchQueue" placeholder="🔍 Filter list..." onkeyup="updateQueueUI()" style="margin-bottom:10px; padding:10px;">
+                <h3>Manual Checklist</h3>
+                <input type="text" id="searchQueue" placeholder="🔍 Filter list to send..." onkeyup="updateQueueUI()" style="padding: 10px; font-size: 0.9rem;">
                 
                 <div id="broadcastQueue" style="max-height: 400px; overflow-y: auto; background: #fff; border-radius: 12px; border: 1px solid #f1f2f6;">
-                </div>
+                    </div>
             </div>
         </div>
 
@@ -158,10 +176,11 @@
         }
 
         function exportData() {
+            if(clients.length === 0) return alert("Nothing to backup.");
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(clients));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `Backup_${new Date().toLocaleDateString()}.json`);
+            dl.setAttribute("download", `Quesada_Backup_${new Date().toLocaleDateString()}.json`);
             dl.click();
         }
 
@@ -170,8 +189,11 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
-                clients = JSON.parse(e.target.result);
-                saveData();
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    clients = confirm("Combine with current data?") ? [...clients, ...imported] : imported;
+                    saveData();
+                } catch (err) { alert("Error reading file."); }
             };
             reader.readAsText(file);
         }
@@ -183,6 +205,7 @@
             btn.classList.add('active');
             if(tabId === 'tab-list') renderClients();
             if(tabId === 'tab-broadcast') updateQueueUI();
+            if(tabId === 'tab-dash') updateDashboard();
         }
 
         document.getElementById('clientForm').onsubmit = (e) => {
@@ -205,17 +228,19 @@
         function renderClients() {
             const grid = document.getElementById('clientGrid');
             const search = document.getElementById('searchBar').value.toLowerCase();
+            const today = new Date().toISOString().split('T')[0];
             grid.innerHTML = '';
             clients.forEach((c, i) => {
                 if(c.name.toLowerCase().includes(search)) {
                     const card = document.createElement('div');
-                    card.className = 'client-card';
+                    card.className = `client-card ${c.date === today ? 'new-today' : ''}`;
                     card.innerHTML = `
-                        <strong>${c.name}</strong> <small style="float:right">${c.date}</small><br>
-                        <small>📞 ${c.phone}</small>
-                        <div style="display:flex; gap:5px; margin-top:10px;">
-                            <button class="btn btn-outline" style="padding:5px; font-size:0.7rem;" onclick="editClient(${i})">Edit</button>
-                            <button class="btn btn-red" style="padding:5px; font-size:0.7rem;" onclick="deleteClient(${i})">Delete</button>
+                        <div style="font-size:0.7rem; color: #d65d7a; font-weight:bold;">${c.date}</div>
+                        <strong>${c.name}</strong><br>
+                        <small>📞 ${c.phone}</small><br>
+                        <div class="action-row">
+                            <button class="btn btn-outline" onclick="editClient(${i})">Edit</button>
+                            <button class="btn btn-red" onclick="deleteClient(${i})">Del</button>
                         </div>`;
                     grid.appendChild(card);
                 }
@@ -230,75 +255,59 @@
             document.getElementById('phone').value = c.phone;
             document.getElementById('address').value = c.address;
             document.getElementById('remarks').value = c.remarks;
-            document.getElementById('submitBtn').innerText = "Update";
+            document.getElementById('submitBtn').innerText = "Update Account";
             document.getElementById('cancelBtn').style.display = "block";
             switchTab('tab-add', document.getElementById('nav-add'));
         }
 
-        function deleteClient(i) { if(confirm("Delete?")) { clients.splice(i, 1); saveData(); } }
+        function deleteClient(i) { if(confirm("Confirm Delete?")) { clients.splice(i, 1); saveData(); } }
         function resetForm() {
             document.getElementById('editIndex').value = "-1";
-            document.getElementById('submitBtn').innerText = "Save Record";
+            document.getElementById('submitBtn').innerText = "Save Account";
             document.getElementById('cancelBtn').style.display = "none";
         }
 
-        // --- BROADCAST LOGIC WITH 3S DELAY & AUTO-CLOSE ---
+        // --- UPDATED SEND TAB LOGIC ---
         function updateQueueUI() {
             const queueDiv = document.getElementById('broadcastQueue');
             const search = document.getElementById('searchQueue').value.toLowerCase();
+            const msg = encodeURIComponent(document.getElementById('broadcastMsg').value);
             queueDiv.innerHTML = '';
+            
             clients.forEach((c, i) => {
                 if(c.name.toLowerCase().includes(search)) {
                     const item = document.createElement('div');
                     item.className = 'queue-item';
                     item.innerHTML = `
-                        <input type="checkbox" class="client-check" data-phone="${c.phone}" onclick="updateCount()">
-                        <div class="queue-text"><strong>${c.name}</strong><span>${c.phone}</span></div>
+                        <div class="queue-info">
+                            <strong>${c.name}</strong>
+                            <span>${c.phone}</span>
+                        </div>
+                        <button class="btn btn-mini" onclick="manualSend('${c.phone}', '${msg}', this)">SEND ➤</button>
                     `;
                     queueDiv.appendChild(item);
                 }
             });
-            updateCount();
         }
 
-        function toggleAll(master) {
-            const checks = document.querySelectorAll('.client-check');
-            checks.forEach(c => c.checked = master.checked);
-            updateCount();
+        function manualSend(phone, msg, btn) {
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+            btn.innerText = "SENT ✓";
+            btn.classList.add('was-sent');
         }
 
-        function updateCount() {
-            const count = document.querySelectorAll('.client-check:checked').length;
-            document.getElementById('selectedCount').innerText = count;
-        }
-
-        async function sendSelected() {
+        async function startBulkSend() {
             const msg = encodeURIComponent(document.getElementById('broadcastMsg').value);
-            const selected = document.querySelectorAll('.client-check:checked');
-            
             if(!msg) return alert("Type a message first.");
-            if(selected.length === 0) return alert("Select clients first.");
-            
-            if(!confirm(`Start sequence for ${selected.length} clients with 3s delay?`)) return;
-
+            if(!confirm(`Auto-send to ${clients.length} clients?`)) return;
             const status = document.getElementById('status');
             status.style.display = "block";
-
-            for(let i=0; i < selected.length; i++) {
-                const phone = selected[i].getAttribute('data-phone');
-                status.innerText = `Processing ${i+1}/${selected.length}...`;
-                
-                // Open the window
-                const chatWindow = window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
-                
-                // --- 3 SECOND DELAY AS REQUESTED ---
-                await new Promise(r => setTimeout(r, 3000));
-                
-                // Close the tab
-                if(chatWindow) chatWindow.close();
+            for(let i=0; i<clients.length; i++) {
+                status.innerText = `Sending ${i+1}/${clients.length}...`;
+                window.open(`https://wa.me/${clients[i].phone}?text=${msg}`, '_blank');
+                await new Promise(r => setTimeout(r, 4000));
             }
-            status.innerText = "✅ Batch Complete!";
-            setTimeout(() => status.style.display = 'none', 5000);
+            status.innerText = "✅ Done!";
         }
 
         document.getElementById('date').valueAsDate = new Date();
