@@ -25,7 +25,6 @@
             --text-muted: #64748b;
             --border: #e2e8f0;
             --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             --radius: 16px;
             --safe-area-bottom: env(safe-area-inset-bottom);
         }
@@ -121,6 +120,7 @@
         .btn-danger { background: #fee2e2; color: #ef4444; }
         .btn-success { background: #dcfce7; color: #16a34a; }
         .btn-whatsapp { background: #25D366; color: white; }
+        .btn-contacts { background: #3b82f6; color: white; }
 
         .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
@@ -221,6 +221,11 @@
 
             <div class="card">
                 <h2><i class="fa-solid fa-cloud-arrow-up"></i> Data Management</h2>
+                
+                <button class="btn btn-contacts" onclick="importFromPhone()" style="margin-bottom: 10px;">
+                    <i class="fa-regular fa-address-book"></i> Import Phone Contacts
+                </button>
+
                 <div class="btn-grid">
                     <button class="btn btn-outline" onclick="exportData()"><i class="fa-solid fa-download"></i> Backup</button>
                     <button class="btn btn-outline" onclick="document.getElementById('importInput').click()"><i class="fa-solid fa-upload"></i> Restore</button>
@@ -404,6 +409,86 @@
             return p.replace(/\D/g, ''); // Removes all non-numeric characters
         }
 
+        // --- NEW FEATURE: IMPORT FROM PHONE ---
+        async function importFromPhone() {
+            // Check if feature is supported
+            const isSupported = ('contacts' in navigator && 'ContactsManager' in window);
+            
+            if (!isSupported) {
+                alert("Feature not supported on this browser. Try using Chrome on Android or Safari on iOS.");
+                return;
+            }
+
+            try {
+                const props = ['name', 'tel'];
+                const opts = { multiple: true };
+                
+                // Open Native Contact Picker
+                const contacts = await navigator.contacts.select(props, opts);
+                
+                if (contacts.length === 0) return; // User cancelled
+
+                let count = 0;
+                contacts.forEach(contact => {
+                    // Only process if they have a name and a number
+                    if (contact.name && contact.name[0] && contact.tel && contact.tel[0]) {
+                        
+                        const newName = contact.name[0];
+                        const newPhone = cleanPhone(contact.tel[0]);
+
+                        // Avoid duplicates
+                        const exists = clients.some(c => c.phone === newPhone);
+                        
+                        if (!exists) {
+                            clients.push({
+                                date: todayStr(),
+                                name: newName,
+                                phone: newPhone,
+                                status: 'new', // Default status for imports
+                                address: '',
+                                notes: [{date: new Date().toLocaleString(), text: "Imported from phone contacts"}]
+                            });
+                            count++;
+                        }
+                    }
+                });
+
+                if (count > 0) {
+                    saveData();
+                    showToast(`Imported ${count} contacts!`);
+                    // Switch to list to see them
+                    switchTab('tab-list'); 
+                } else {
+                    showToast("No new unique numbers found.", "circle-info");
+                }
+
+            } catch (ex) {
+                console.error(ex);
+                // Handle cases where user denies permission or other errors
+                showToast("Import failed or cancelled.", "circle-xmark");
+            }
+        }
+
+        // --- NEW FEATURE: DOWNLOAD VCARD (Save to Phone) ---
+        function downloadVCard(name, phone) {
+            const vcardBody = 
+`BEGIN:VCARD
+VERSION:3.0
+FN:${name}
+TEL;TYPE=CELL:${phone}
+END:VCARD`;
+
+            const blob = new Blob([vcardBody], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.style.display = 'none';
+            link.href = url;
+            link.setAttribute('download', `${name}.vcf`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
         // --- NAVIGATION ---
         function switchTab(tabId) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -540,6 +625,9 @@
                             <i class="fa-brands fa-whatsapp"></i> Chat
                         </button>
                         <button class="btn-outline" onclick="editClient(${c.originalIndex})">Edit</button>
+                        <button class="btn-icon" onclick="downloadVCard('${c.name}', '${c.phone}')" title="Save Contact">
+                            <i class="fa-solid fa-address-card"></i>
+                        </button>
                         <button class="btn-icon" onclick="deleteClient(${c.originalIndex})"><i class="fa-regular fa-trash-can"></i></button>
                     </div>`;
                 grid.appendChild(card);
@@ -548,7 +636,6 @@
 
         // --- ACTIONS ---
         function openWhatsApp(phone, name) {
-            // Basic quick chat
             window.open(`https://wa.me/${phone}`, '_blank');
         }
 
@@ -657,22 +744,16 @@
         function sendCurrentStep() {
             const c = broadcastQueue[currentIndex];
             let rawMsg = $('broadcastMsg').value;
-            
-            // Dynamic name replacement
             const firstName = c.name.split(' ')[0]; 
             let finalMsg = rawMsg.replace(/{name}/g, firstName);
 
             const url = `https://wa.me/${c.phone}?text=${encodeURIComponent(finalMsg)}`;
             window.open(url, '_blank');
-            
             currentIndex++;
             loadStep();
         }
 
-        function skipStep() { 
-            currentIndex++; 
-            loadStep(); 
-        }
+        function skipStep() { currentIndex++; loadStep(); }
 
         function cancelStepper() {
             $('stepperUI').style.display = 'none';
@@ -680,10 +761,7 @@
         }
 
         // --- INITIALIZATION ---
-        // This sets the current date in the form
         $('date').valueAsDate = new Date();
-        
-        // This launches the dashboard immediately
         switchTab('tab-dash');
     </script>
 </body>
